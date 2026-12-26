@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Wish": {
+      "title": "Wish",
+      "description": "A personalized Happy New Year 2027 greeting created by a visitor and accessed via its unique shareable ID.",
+      "type": "object",
+      "properties": {
+        "senderName": {
+          "type": "string",
+          "description": "Display name of the person sending the New Year 2027 wish.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "message": {
+          "type": "string",
+          "description": "Formatted New Year 2027 greeting text containing the sender's name.",
+          "minLength": 10,
+          "maxLength": 320
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Creator scope identifier ('guest' for public visitor wishes).",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "views": {
+          "type": "integer",
+          "description": "Number of times recipients have opened this wish link."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the wish was created."
+        }
+      },
+      "required": ["senderName", "message", "ownerId", "views", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/wishes/{wishId}": {
+      "schema": { "$ref": "#/entities/Wish" },
+      "description": "Shareable Happy New Year 2027 greetings keyed by unique wishId."
+    }
+  }
+}

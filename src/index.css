@@ -1,0 +1,591 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --neon-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer base {
+  :root {
+    --font-display: "Cinzel", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #03050c;
+    color: #f8f5ee;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(28, 49, 118, 0.42), transparent 65%),
+      radial-gradient(ellipse 65% 45% at 85% 20%, rgba(88, 28, 135, 0.2), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 15% 70%, rgba(16, 42, 98, 0.26), transparent 65%),
+      linear-gradient(180deg, #03050c 0%, #070d20 45%, #091129 75%, #03050c 100%);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury Metallic Gold Gradient Text */
+.gold-metallic-text {
+  background: linear-gradient(
+    115deg,
+    #b78628 0%,
+    #f6e27a 22%,
+    #fff4b8 38%,
+    #d4af37 54%,
+    #fceabb 72%,
+    #a8771e 90%,
+    #f6e27a 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+/* 3D Extruded Perspective Gold Numerals & Headline */
+.year-3d-stage {
+  perspective: 1100px;
+}
+
+.year-3d-card {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-3d-gold {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  background: linear-gradient(
+    180deg,
+    #fff9dc 0%,
+    #fce288 26%,
+    #dfb044 55%,
+    #9e6e16 88%,
+    #f4d06f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 rgba(133, 89, 14, 0.95))
+    drop-shadow(0 2px 0 rgba(112, 72, 10, 0.92))
+    drop-shadow(0 4px 0 rgba(88, 55, 7, 0.88))
+    drop-shadow(0 6px 0 rgba(62, 38, 4, 0.82))
+    drop-shadow(0 16px 34px rgba(245, 190, 65, 0.38));
+}
+
+.reveal-3d-enter {
+  animation: reveal3D 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Glassmorphism Surface */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 21, 46, 0.72) 0%,
+    rgba(7, 11, 26, 0.84) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 200, 96, 0.22);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 238, 185, 0.14);
+}
+
+/* ============================================================================
+   FUTURISTIC LIQUID GLASS & NEON BUTTON ARCHITECTURE
+   ============================================================================ */
+
+.liquid-glass-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border-radius: 1rem;
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+  will-change: transform, border-radius;
+}
+
+/* Continuously moving neon gradient outline */
+.liquid-glass-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--neon-angle),
+    #facc15 0deg,
+    #22d3ee 90deg,
+    #a855f7 180deg,
+    #3b82f6 270deg,
+    #facc15 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: neonOrbit 4.2s linear infinite;
+  opacity: 0.85;
+  pointer-events: none;
+  transition: opacity 250ms ease, inset 250ms ease;
+  z-index: 1;
+}
+
+/* Pulsing outer neon halo */
+.liquid-glass-btn::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--neon-angle),
+    rgba(250, 204, 21, 0.42),
+    rgba(34, 211, 238, 0.42),
+    rgba(168, 85, 247, 0.42),
+    rgba(59, 130, 246, 0.42),
+    rgba(250, 204, 21, 0.42)
+  );
+  filter: blur(14px);
+  opacity: 0.42;
+  animation:
+    neonOrbit 4.2s linear infinite,
+    neonPulseGlow 2.8s ease-in-out infinite;
+  pointer-events: none;
+  transition: opacity 280ms ease, filter 280ms ease;
+  z-index: -1;
+}
+
+/* Smooth organic liquid morphing + expand on hover */
+.liquid-glass-btn:hover {
+  border-radius: 1.3rem 0.9rem 1.25rem 0.95rem;
+}
+
+.liquid-glass-btn:hover::before {
+  opacity: 1;
+}
+
+.liquid-glass-btn:hover::after {
+  opacity: 0.78;
+  filter: blur(18px);
+}
+
+/* Bounce-back press state */
+.liquid-glass-btn.is-bouncing {
+  animation: liquidBounceBack 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Flowing liquid gradient interior surface */
+.liquid-glass-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.liquid-glass-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-size: 240% 240%;
+  animation: liquidFlow 6s ease-in-out infinite;
+}
+
+/* Variant Themes */
+.liquid-variant-gold .liquid-glass-fill {
+  background-image: linear-gradient(
+    125deg,
+    rgba(198, 137, 25, 0.92) 0%,
+    rgba(250, 204, 21, 0.95) 28%,
+    rgba(254, 243, 199, 0.96) 46%,
+    rgba(56, 189, 248, 0.36) 64%,
+    rgba(245, 158, 11, 0.92) 82%,
+    rgba(217, 119, 6, 0.94) 100%
+  );
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.72);
+}
+
+.liquid-variant-gold {
+  color: #070b14;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(250, 204, 21, 0.28);
+}
+
+.liquid-variant-gold:hover {
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.55),
+    0 0 34px rgba(250, 204, 21, 0.52),
+    0 0 22px rgba(34, 211, 238, 0.3);
+}
+
+.liquid-variant-neon .liquid-glass-fill {
+  background-image: linear-gradient(
+    130deg,
+    rgba(15, 23, 54, 0.78) 0%,
+    rgba(30, 58, 138, 0.65) 32%,
+    rgba(88, 28, 135, 0.62) 56%,
+    rgba(14, 116, 144, 0.52) 78%,
+    rgba(15, 23, 54, 0.82) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.liquid-variant-neon {
+  color: #f8fafc;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(59, 130, 246, 0.2);
+}
+
+.liquid-variant-neon:hover {
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(34, 211, 238, 0.36),
+    0 0 20px rgba(168, 85, 247, 0.32);
+}
+
+.liquid-variant-emerald .liquid-glass-fill {
+  background-image: linear-gradient(
+    130deg,
+    rgba(6, 78, 59, 0.76) 0%,
+    rgba(16, 185, 129, 0.42) 38%,
+    rgba(34, 211, 238, 0.36) 68%,
+    rgba(6, 78, 59, 0.82) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.liquid-variant-emerald {
+  color: #ecfdf5;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 18px rgba(16, 185, 129, 0.24);
+}
+
+.liquid-variant-blue .liquid-glass-fill {
+  background-image: linear-gradient(
+    130deg,
+    rgba(23, 37, 84, 0.8) 0%,
+    rgba(59, 130, 246, 0.48) 40%,
+    rgba(34, 211, 238, 0.36) 72%,
+    rgba(30, 58, 138, 0.82) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.liquid-variant-blue {
+  color: #eff6ff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 18px rgba(59, 130, 246, 0.26);
+}
+
+.liquid-variant-instagram .liquid-glass-fill {
+  background-image: linear-gradient(
+    130deg,
+    rgba(88, 28, 135, 0.76) 0%,
+    rgba(236, 72, 153, 0.45) 38%,
+    rgba(250, 204, 21, 0.28) 70%,
+    rgba(88, 28, 135, 0.82) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.liquid-variant-instagram {
+  color: #fdf2f8;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 18px rgba(236, 72, 153, 0.26);
+}
+
+.liquid-variant-ghost .liquid-glass-fill {
+  background-image: linear-gradient(
+    130deg,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(30, 41, 59, 0.68) 50%,
+    rgba(15, 23, 42, 0.78) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.liquid-variant-ghost {
+  color: #e2e8f0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+}
+
+/* Glossy moving glass light beam across button surface */
+.liquid-glass-beam {
+  position: absolute;
+  top: -35%;
+  left: -45%;
+  width: 48%;
+  height: 170%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 35%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(34, 211, 238, 0.22) 65%,
+    transparent 100%
+  );
+  transform: rotate(22deg);
+  animation: lightBeamSweep 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+/* Brief neon flash overlay on click */
+.liquid-neon-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(34, 211, 238, 0.45) 45%,
+    rgba(168, 85, 247, 0.3) 80%,
+    transparent 100%
+  );
+  animation: neonFlashAnim 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+/* Expanding liquid ripple spawned at click coordinates */
+.liquid-click-ripple {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(34, 211, 238, 0.48) 42%,
+    rgba(250, 204, 21, 0.28) 72%,
+    transparent 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  animation: liquidRippleExpand 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+/* Subtle glowing particles around important buttons */
+.liquid-btn-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: btnParticleFloat 3.2s ease-in-out infinite;
+  z-index: 2;
+}
+
+/* Legacy utility aliases kept compatible for non-button glass cards */
+.liquid-gold-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #d49b27 0%, #f7d97e 35%, #fff3b0 50%, #e0a72e 70%, #c68919 100%);
+  color: #080b14;
+}
+
+.liquid-neon-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.55) 0%, rgba(88, 28, 135, 0.45) 50%, rgba(17, 24, 59, 0.72) 100%);
+  border: 1px solid rgba(147, 197, 253, 0.34);
+}
+
+/* Floating Celebration Emojis */
+@keyframes floatCelebration {
+  0% {
+    transform: translateY(12vh) translateX(0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-42vh) translateX(18px) rotate(10deg) scale(1);
+    opacity: 0.58;
+  }
+  88% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translateY(-102vh) translateX(-14px) rotate(-12deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes reveal3D {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.82) rotateX(22deg);
+    filter: blur(8px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03) rotateX(-3deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes neonOrbit {
+  0% {
+    --neon-angle: 0deg;
+  }
+  100% {
+    --neon-angle: 360deg;
+  }
+}
+
+@keyframes neonPulseGlow {
+  0%,
+  100% {
+    opacity: 0.36;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes liquidFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes lightBeamSweep {
+  0% {
+    transform: translateX(-30%) rotate(22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  42% {
+    transform: translateX(340%) rotate(22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(340%) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes liquidRippleExpand {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(11);
+    opacity: 0;
+  }
+}
+
+@keyframes neonFlashAnim {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes liquidBounceBack {
+  0% {
+    transform: scale(0.94);
+    border-radius: 1.35rem 0.95rem 1.3rem 1rem;
+  }
+  55% {
+    transform: scale(1.04);
+    border-radius: 0.95rem 1.25rem 0.95rem 1.2rem;
+  }
+  100% {
+    transform: scale(1);
+    border-radius: 1rem;
+  }
+}
+
+@keyframes btnParticleFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.75);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-7px) scale(1.2);
+    opacity: 0.95;
+  }
+}
+
+.animate-float-emoji {
+  animation-name: floatCelebration;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-metallic-text,
+  .animate-float-emoji,
+  .reveal-3d-enter,
+  .liquid-glass-btn::before,
+  .liquid-glass-btn::after,
+  .liquid-glass-fill,
+  .liquid-glass-beam,
+  .liquid-btn-particle,
+  .liquid-glass-btn.is-bouncing {
+    animation: none !important;
+  }
+  .liquid-glass-btn {
+    transition: none !important;
+  }
+}

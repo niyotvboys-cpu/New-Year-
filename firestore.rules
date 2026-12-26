@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 3
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidWish(data) {
+      return data.keys().hasAll(['senderName', 'message', 'ownerId', 'views', 'createdAt'])
+        && data.keys().hasOnly(['senderName', 'message', 'ownerId', 'views', 'createdAt'])
+        && data.senderName is string
+        && data.senderName.size() >= 2
+        && data.senderName.size() <= 40
+        && data.message is string
+        && data.message.size() >= 10
+        && data.message.size() <= 320
+        && data.ownerId is string
+        && data.ownerId == 'guest'
+        && data.views is int
+        && data.views >= 0
+        && data.views <= 10000000
+        && data.createdAt is timestamp;
+    }
+
+    // Startup connection check document (no sensitive data)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Shareable Happy New Year 2027 wishes (no login required)
+    match /wishes/{wishId} {
+      // Single-document lookup by exact wishId for shareable links
+      allow get: if isValidId(wishId);
+
+      // No collection list scraping allowed
+      allow list: if false;
+
+      // Create: validated schema, server timestamp, 0 initial views, guest scope
+      allow create: if isValidId(wishId)
+        && isValidWish(incoming())
+        && incoming().views == 0
+        && incoming().createdAt == request.time;
+
+      // Update: only incrementing views by +1; all content fields remain immutable
+      allow update: if isValidId(wishId)
+        && isValidWish(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['views'])
+        && incoming().senderName == existing().senderName
+        && incoming().message == existing().message
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().views == existing().views + 1;
+
+      allow delete: if false;
+    }
+  }
+}
